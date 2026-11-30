@@ -34,15 +34,18 @@ machine is configured with into it.
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on every push and once a day:
+`.github/workflows/ci.yml` runs on every push:
 
 - `node --test tests/unit/*.test.mjs` (Node 24);
 - `uv run --with pytest --with pyyaml pytest tests/install tests/release`, on
   Linux and macOS;
 - this suite on Linux, headless, against the latest Zen release
   (`zen.linux-x86_64.tar.xz` from `zen-browser/desktop`, extracted so that
-  `ZEN_BINARY` is `<dir>/zen/zen`). The daily run catches a Zen release that
-  breaks the add-on.
+  `ZEN_BINARY` is `<dir>/zen/zen`).
+
+Once a day it runs this suite alone, which catches a Zen release that breaks
+the add-on. The other jobs would only test the same commit again, and their
+macOS leg fails whenever GitHub has no macOS runner free.
 
 Every job sets `UV_NO_CONFIG=1`, so uv ignores any machine-level `uv.toml`
 and resolves test dependencies from PyPI. To run what CI runs, from the

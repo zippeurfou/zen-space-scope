@@ -8,7 +8,10 @@ on:
   push:
   schedule:
     # Daily, so a new Zen release that breaks the add-on shows up even
-    # without a push.
+    # without a push. Only the acceptance job runs then, because it is the
+    # one that tests the latest Zen. The other jobs would test an unchanged
+    # commit again, and their macOS leg fails whenever GitHub has no macOS
+    # runner free ("The job was not acquired by Runner of type hosted").
     - cron: "23 5 * * *"
   workflow_dispatch:
 
@@ -22,6 +25,7 @@ env:
 
 jobs:
   unit:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -35,6 +39,7 @@ jobs:
         run: node --test tests/unit/*.test.mjs
 
   install:
+    if: github.event_name != 'schedule'
     strategy:
       fail-fast: false
       matrix:

@@ -29,7 +29,7 @@ To run what CI runs, set `UV_NO_CONFIG=1` first so uv ignores any machine-level 
 
 ## CI
 
-CI runs on every push and once a day, on Linux, against the latest Zen release, so a Zen update that breaks the add-on shows up without a push. GitHub disables scheduled workflows after 60 days without repository activity. A daily run that has stopped is not a green one, so check that it is still running.
+CI runs every job on every push. Once a day it runs only the acceptance tests, on Linux, against the latest Zen release, so a Zen update that breaks the add-on shows up without a push. GitHub disables scheduled workflows after 60 days without repository activity. A daily run that has stopped is not a green one, so check that it is still running.
 
 ## Releasing
 
